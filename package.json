@@ -1,0 +1,16 @@
+{
+  "name": "three-overlap",
+  "version": "0.1.0",
+  "description": "Find overlapping coplanar triangles in Three.js and draw the exact region at risk of z-fighting.",
+  "type": "module",
+  "exports": "./index.js",
+  "files": [
+    "index.js"
+  ],
+  "scripts": {
+    "test": "node --test test.js"
+  },
+  "peerDependencies": {
+    "three": "0.180.0"
+  }
+}

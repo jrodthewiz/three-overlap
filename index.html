@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Overlap · Three.js studies</title>
+    <meta
+      name="description"
+      content="Find overlapping coplanar triangles in Three.js and draw the exact region at risk of z-fighting."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body style="--accent: #a33a28; --ground: #d4dce2">
+    <header>
+      <svg
+        width="32"
+        height="32"
+        fill="none"
+        viewBox="0 0 32 32"
+        aria-hidden="true"
+      >
+        <path
+          d="M2 23l14 7 14-7M2 16l14 7 14-7M2 9l14 7 14-7-14-7Z"
+          stroke="currentColor"
+          stroke-width="2.4"
+        />
+      </svg>
+      <b>Three.js studies</b><span class="number">07 / 07</span>
+      <a href="https://github.com/jrodthewiz/three-overlap">View source ↗</a>
+    </header>
+    <main>
+      <section class="stage" aria-label="3D viewport">
+        <canvas aria-label="Overlap interactive scene"></canvas>
+        <div id="overlay"></div>
+        <div class="lead">
+          <h1>Overlap</h1>
+          <p>Locate faces fighting for the same pixels.</p>
+        </div>
+        <div class="foot">
+          <span id="metric">Loading scene…</span
+          ><button id="view" title="Restore camera position">
+            ↺ &nbsp;View
+          </button>
+        </div>
+      </section>
+      <aside>
+        <div class="bar">
+          <strong>Geometry</strong><button id="reset">Reset</button>
+        </div>
+        <p class="hint">Move the panel, then separate the two surfaces.</p>
+        <div id="controls"></div>
+        <div class="readout">
+          <small>Live readout</small>
+          <div id="data"></div>
+        </div>
+        <p class="help">Drag to orbit · Scroll or pinch to zoom</p>
+      </aside>
+    </main>
+    <script type="module">
+      import('./demo.js').catch((e) => {
+        document.querySelector('#metric').textContent =
+          'Check WebGL 2 and your connection. Reload to retry.'
+        console.error(e)
+      })
+    </script>
+  </body>
+</html>
